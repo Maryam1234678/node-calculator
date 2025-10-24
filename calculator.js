@@ -19,5 +19,12 @@ function divide(a, b) {
   return a / b;
 }
 
+function modulus(a, b) {
+    if (b === 0) {
+        throw new Error('Cannot perform modulus with zero');
+    }
+    return a % b;
+}
+
 // Export all functions
-module.exports = { add, subtract, multiply, divide };
+module.exports = { add, subtract, multiply, divide, modulus };

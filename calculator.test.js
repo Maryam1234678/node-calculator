@@ -1,6 +1,4 @@
-// calculator.test.js
-
-const { add, subtract, multiply, divide } = require('./calculator');
+const { add, subtract, multiply, divide, modulus } = require('./calculator');
 
 test('adds two numbers correctly', () => {
   expect(add(5, 3)).toBe(8);
@@ -20,4 +18,16 @@ test('divides two numbers correctly', () => {
 
 test('throws error when dividing by zero', () => {
   expect(() => divide(10, 0)).toThrow('Cannot divide by zero');
+});
+
+test('returns remainder correctly', () => {
+  expect(modulus(10, 3)).toBe(1);
+});
+
+test('returns zero when divisible', () => {
+  expect(modulus(10, 5)).toBe(0);
+});
+
+test('throws error when modulus by zero', () => {
+  expect(() => modulus(10, 0)).toThrow('Cannot perform modulus with zero');
 });
